@@ -20,30 +20,33 @@ import { defineConfig } from 'vite'
 import markdown from 'react-router-markdown/vite'
 
 export default defineConfig({
-  // Example configuration and order with other plugins:
   plugins: [
-    // tailwindcss(),
     markdown({
-      // when false, HTML tags will be escaped. default: false
       parseHtml: true,
-      // module to import to wrap the markdown content with. optional.
       wrapperModule: '@/components/markdown-wrapper',
-      // React Router's handle data exported from your MD pages. optional.
-      handleData: {
+      handleData: (mdContent, frontmatter) => ({
         layoutClass: 'mx-auto max-w-5xl lg:p-4',
-      },
-      // optional pre-processing function.
+        title: frontmatter.title,
+        contentLength: mdContent.length,
+      }),
       beforeTransform: (rawFileContent) =>
         rawFileContent.replaceAll('%YEAR%', new Date().getFullYear().toString()),
-      // optional post-processing function. should return back the transformed content and frontmatter.
       afterTransform: (mdContent, frontmatter) => [mdContent, frontmatter],
     }),
-    // svgr(),
-    // reactRouter(),
-    // reactCompiler(),
   ],
 })
 ```
+
+### Plugin options
+
+- `parseHtml?: boolean` - Parse HTML tags in markdown as HTML (default: `false`).
+- `wrapperModule?: string` - Module specifier of a default-exported React wrapper component.
+- `beforeTransform?: (content: string) => string` - Transform raw markdown before frontmatter
+  parsing.
+- `afterTransform?: (content: string, frontmatter: Record<string, any>) => [string, Record<string, any>]` -
+  Transform parsed content/frontmatter.
+- `handleData?: (content: string, frontmatter: Record<string, any>) => Record<string, any>` - Return
+  React Router `handle` export data.
 
 ### Imports and TypeScript support
 
