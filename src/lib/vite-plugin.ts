@@ -65,7 +65,8 @@ export function reactRouterMarkdown<D = Record<string, any>>(
 
       return {
         code: [
-          `import { MarkdownPage } from 'react-router-markdown';`,
+          "import { MarkdownPage } from 'react-router-markdown';",
+          "import { jsx } from 'react/jsx-runtime';",
           wrapperModule
             ? `import Wrapper from ${JSON.stringify(wrapperModule)};`
             : 'const Wrapper = null;',
@@ -77,7 +78,7 @@ export function reactRouterMarkdown<D = Record<string, any>>(
           `export const handle = ${JSON.stringify(handleData)};`,
           '',
           `function Page() {
-            return _jsx(MarkdownPage, {
+            return jsx(MarkdownPage, {
               Wrapper,
               parseHtml: ${parseHtml ? 'true' : 'false'},
               rawContent: rawContent,
