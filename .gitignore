@@ -1,0 +1,9 @@
+logs
+*.log
+.pnpm-store/
+.pnpm/
+
+node_modules/
+dist/
+build/
+coverage/

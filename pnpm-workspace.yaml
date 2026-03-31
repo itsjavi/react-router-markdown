@@ -1,0 +1,8 @@
+# use a JS implementation of a bash-like shell to execute scripts.
+shellEmulator: true
+
+# do not install sub-dependencies from other package managers, tarballs or git repositories
+blockExoticSubdeps: true
+
+# minimum release age of updated packages (in minutes, 1440 = 24 hours):
+minimumReleaseAge: 2880
