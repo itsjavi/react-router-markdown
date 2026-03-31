@@ -18,7 +18,12 @@ function rehypeRaw(options: HastOptions) {
   return (tree: HastNodes, file: HastOptions['file']) => raw(tree, { ...options, file })
 }
 
-export function MarkdownPage({ parseHtml, rawContent, frontmatter, Wrapper }: MarkdownPageProps) {
+export function MarkdownPage({
+  parseHtml,
+  rawContent,
+  frontmatter,
+  Wrapper,
+}: MarkdownPageProps): React.ReactElement {
   const rehypePlugins = parseHtml ? [rehypeRaw] : []
   const mdElement = jsx(ReactMarkdown, { children: rawContent, rehypePlugins: rehypePlugins })
 
