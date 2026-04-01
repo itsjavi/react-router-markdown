@@ -50,14 +50,14 @@ export default defineConfig({
 
 ### Imports and TypeScript support
 
-In order to TypeScript import `.md` files with type hints, add the following to your `vite.d.ts`
+In order for TypeScript to import `.md` files with type hints, add the following to your `vite.d.ts`
 file:
 
 ```tsx
 /// <reference types="react-router-markdown/references" />
 ```
 
-Optionally, you can also add the following to your `tsconfig.json` file:
+Alternatively, you can add the following to your `tsconfig.json` file:
 
 ```json
 {
