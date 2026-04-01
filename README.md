@@ -72,6 +72,7 @@ Now you can use any `.md` file as a React Router page.
 ## Example
 
 `app/routes/about.md`:
+
 ```md
 ---
 title: 'About Us'
@@ -83,13 +84,24 @@ meta:
     content: 'index, follow'
 ---
 
-Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nam elementum venenatis facilisis. Nam sit amet finibus lectus.
+Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nam elementum venenatis facilisis. Nam sit
+amet finibus lectus.
 
-Nunc lobortis neque magna, id mollis arcu pulvinar ultrices. Aenean mollis dolor nulla. Aliquam aliquet tempus ultrices.
-Integer ac est finibus, efficitur orci faucibus, luctus odio. Vivamus vitae venenatis quam, imperdiet rutrum massa.
+Nunc lobortis neque magna, id mollis arcu pulvinar ultrices. Aenean mollis dolor nulla. Aliquam
+aliquet tempus ultrices. Integer ac est finibus, efficitur orci faucibus, luctus odio. Vivamus vitae
+venenatis quam, imperdiet rutrum massa.
+```
+
+`app/router.ts`:
+
+```tsx
+import { type RouteConfig, route } from '@react-router/dev/routes'
+
+export default [route('about', './routes/about.md')] satisfies RouteConfig
 ```
 
 `app/components/markdown-wrapper.tsx`:
+
 ```tsx
 import { cn } from '@/lib/utils'
 
