@@ -68,3 +68,58 @@ Alternatively, you can add the following to your `tsconfig.json` file:
 ```
 
 Now you can use any `.md` file as a React Router page.
+
+## Example
+
+`app/routes/about.md`:
+```md
+---
+title: 'About Us'
+meta:
+  - title: 'About Us - ACME'
+  - name: description
+    content: 'Meta description here'
+  - name: robots
+    content: 'index, follow'
+---
+
+Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nam elementum venenatis facilisis. Nam sit amet finibus lectus.
+
+Nunc lobortis neque magna, id mollis arcu pulvinar ultrices. Aenean mollis dolor nulla. Aliquam aliquet tempus ultrices.
+Integer ac est finibus, efficitur orci faucibus, luctus odio. Vivamus vitae venenatis quam, imperdiet rutrum massa.
+```
+
+`app/components/markdown-wrapper.tsx`:
+```tsx
+import { cn } from '@/lib/utils'
+
+export default function MarkdownWrapper({
+  children,
+  frontmatter,
+}: {
+  children: React.ReactNode
+  frontmatter: {
+    title?: string
+    subtitle?: string
+  }
+}) {
+  const hasHeader = frontmatter.title || frontmatter.subtitle
+  return (
+    <article className={cn('prose prose-slate dark:prose-invert max-w-none')}>
+      {hasHeader && (
+        <header className="mb-8 space-y-4">
+          {frontmatter.title && (
+            <h1 className={cn('text-4xl font-bold tracking-tight lg:text-5xl')}>
+              {frontmatter.title}
+            </h1>
+          )}
+          {frontmatter.subtitle && (
+            <p className="text-muted-foreground text-xl leading-7">{frontmatter.subtitle}</p>
+          )}
+        </header>
+      )}
+      <div className="space-y-6">{children}</div>
+    </article>
+  )
+}
+```
