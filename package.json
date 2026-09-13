@@ -1,6 +1,6 @@
 {
   "name": "react-router-markdown",
-  "version": "0.9.1",
+  "version": "0.10.0",
   "description": "Vite plugin to parse and use markdown files as React Router pages, including frontmatter support.",
   "keywords": [
     "markdown",
