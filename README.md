@@ -1,7 +1,9 @@
 # react-router-markdown
 
-Vite plugin to parse Markdown files as React Router pages. It supports defining React Router's meta
-function returned data, as frontmatter.
+Vite plugin to import Markdown files as React components with frontmatter support. It follows React
+Router's route module conventions, including the default component, `meta`, and `handle` exports,
+but does not depend on React Router. Use it with React Router, any other React framework that
+supports Vite, or a plain React + Vite app.
 
 ## Setup
 
